@@ -47,7 +47,7 @@ export function parseCookies(request) {
 }
 
 export function sessionCookie(token, maxAgeSeconds) {
-  var attrs = ["session=" + token, "Path=/", "HttpOnly", "Secure", "SameSite=Lax"];
+  var attrs = ["session=" + token, "Domain=.1728.one", "Path=/", "HttpOnly", "Secure", "SameSite=Lax"];
   if (typeof maxAgeSeconds === "number") attrs.push("Max-Age=" + maxAgeSeconds);
   return attrs.join("; ");
 }
