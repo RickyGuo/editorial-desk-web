@@ -1,5 +1,7 @@
 # 编辑部协作台（独立网站版）
 
+线上访问地址：[https://desk.1728.one](https://desk.1728.one)
+
 Cloudflare Pages + Functions + D1，静态前端 `index.html`，接口在 `functions/api/*`。
 
 ## 一次性搭建步骤
@@ -9,6 +11,7 @@ Cloudflare Pages + Functions + D1，静态前端 `index.html`，接口在 `funct
 3. **建 Pages 项目**：Workers & Pages -> Create -> Pages -> Connect to Git，选这个仓库，Build 设置全部留空（没有构建步骤，Framework preset 选 "None"，Build output directory 填 `/`）。
 4. **绑定数据库**：Pages 项目建好后 -> Settings -> Functions -> D1 database bindings -> Add binding，Variable name 填 `DB`，选第 1 步建的数据库。
 5. 保存后 Cloudflare 会自动重新部署一次，之后打开 Pages 给的 `*.pages.dev` 网址就能用了。
+6. **绑定自定义域名（已完成）**：在 Pages 项目 -> Custom domains 中绑定 `desk.1728.one`，现已可通过 [https://desk.1728.one](https://desk.1728.one) 直接访问。
 
 ## 以后怎么改
 
@@ -69,7 +72,3 @@ ALTER TABLE topics ADD COLUMN mask_title INTEGER NOT NULL DEFAULT 0;
 - **活跃度排行**：按主题统计每个人的留言数、完成的接力任务数、投票数，加权算出一个总分排序（完成任务权重更高）。
 - **主题改名/设置**：主题创建者能改主题名称、加入方式、密码（点标题旁的"设置"按钮），其他人看不到这个按钮。
 - **主题访问控制**：主题可以设为「公开」「需要密码」「需要审核」三选一；不满足条件的人看不到主题里的任何内容（留言、清单、投票、活跃度全部拦截，服务器端强制），只能看到一个密码框或"申请加入"入口；审核制的主题，创建者能在"入群申请"标签页里逐条通过或拒绝。
-
-## 还没做（下一步）
-
-- 绑定你自己的域名（1728.one）到这个 Pages 项目
