@@ -2112,8 +2112,13 @@
   annoStageSvg.addEventListener("pointermove", function(ev){
     if (!annoDrawing) return;
     var pt = pointerToNorm(ev);
-    annoDrawing.x2 = pt.x;
-    annoDrawing.y2 = pt.y;
+    if (annoDrawing.type === "arrow"){
+      annoDrawing.x1 = pt.x;
+      annoDrawing.y1 = pt.y;
+    } else {
+      annoDrawing.x2 = pt.x;
+      annoDrawing.y2 = pt.y;
+    }
     renderAnnoStage(annoDrawing);
   });
 
@@ -2127,10 +2132,9 @@
       shape.x2 = shape.x1; shape.y2 = shape.y1;
     } else if (dist < 0.025){
       if (shape.type === "arrow"){
-        shape.x1 = Math.max(0.05, shape.x1 - 0.08);
-        shape.y1 = Math.max(0.05, shape.y1 - 0.08);
-        shape.x2 = Math.min(0.95, shape.x1 + 0.11);
-        shape.y2 = Math.min(0.95, shape.y1 + 0.11);
+        var tx = shape.x2, ty = shape.y2;
+        shape.x1 = tx >= 0.16 ? tx - 0.11 : tx + 0.11;
+        shape.y1 = ty >= 0.16 ? ty - 0.11 : ty + 0.11;
       } else {
         var cx = shape.x1, cy = shape.y1;
         shape.x1 = Math.max(0.02, cx - 0.07); shape.y1 = Math.max(0.02, cy - 0.07);
